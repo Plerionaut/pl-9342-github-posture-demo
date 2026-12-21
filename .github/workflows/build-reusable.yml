@@ -1,0 +1,13 @@
+name: Reusable build
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}

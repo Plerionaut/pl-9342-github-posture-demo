@@ -1,0 +1,16 @@
+name: PR checks through local calls
+on: pull_request_target
+permissions:
+  contents: read
+jobs:
+  composite:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ./.github/actions/pr-tools
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          title: ${{ github.event.pull_request.title }}
+  reusable:
+    if: ${{ false }}
+    uses: ./.github/workflows/build-reusable.yml

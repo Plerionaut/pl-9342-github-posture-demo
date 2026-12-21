@@ -1,0 +1,19 @@
+name: Safe pins and runners
+on: push
+permissions:
+  contents: read
+jobs:
+  pinned:
+    if: ${{ false }}
+    runs-on:
+      group: large-runners
+    steps:
+      - uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c
+  matrix:
+    if: ${{ false }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, self-hosted]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo hello

@@ -1,0 +1,16 @@
+name: PR tools
+description: A composite action that checks out and greets a pull request
+inputs:
+  ref:
+    required: true
+  title:
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.ref }}
+    - shell: bash
+      run: echo "Building ${{ inputs.title }}"
+    - uses: someone-else/lint-action@v2
