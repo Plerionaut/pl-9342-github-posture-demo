@@ -1,0 +1,13 @@
+name: PR preview
+on: pull_request_target
+jobs:
+  preview:
+    if: ${{ false }}
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Greet
+        run: echo "Thanks for ${{ github.event.pull_request.title }}"
+      - uses: tj-actions/changed-files@v44

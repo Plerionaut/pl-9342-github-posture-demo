@@ -1,0 +1,20 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions: write-all
+jobs:
+  publish:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+      - run: npm ci && npm publish
+      - uses: aquasecurity/trivy-action@0.28
+  deploy:
+    if: ${{ false }}
+    uses: some-other-org/workflows/.github/workflows/deploy.yml@main
+    secrets: inherit
